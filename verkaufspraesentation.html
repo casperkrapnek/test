@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verkaufspräsentation · Dolce Vita Homepage Redesign</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0a09;
+      --panel: #141210;
+      --ink: #f3ece3;
+      --muted: #b7aa9a;
+      --gold: #c9a45c;
+      --gold-bright: #e4c78a;
+      --good: #3d7a5a;
+      --bad: #8b3a3a;
+      --line: rgba(243, 236, 227, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; margin: 0 0 0.4em; line-height: 1.1; }
+    p { margin: 0 0 0.75em; color: var(--muted); line-height: 1.55; }
+    .deck { height: 100%; overflow: hidden; position: relative; }
+    .slide {
+      position: absolute; inset: 0;
+      padding: clamp(1.5rem, 4vw, 3.5rem);
+      display: none; flex-direction: column; justify-content: center;
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(122, 36, 51, 0.18), transparent 45%),
+        var(--bg);
+      overflow: auto;
+    }
+    .slide.active { display: flex; animation: in 0.35s ease; }
+    @keyframes in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .slide h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); color: var(--ink); max-width: 18ch; }
+    .slide h2 { font-size: clamp(1.9rem, 4.5vw, 3.2rem); }
+    .lead { font-size: 1.15rem; max-width: 42rem; }
+    .gold { color: var(--gold-bright); }
+    .grid-2 { display: grid; gap: 1rem; margin-top: 1.5rem; }
+    @media (min-width: 800px) { .grid-2 { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); padding: 1.25rem 1.35rem;
+    }
+    .card h3 { font-size: 1.45rem; margin-bottom: 0.75rem; }
+    .card.pro { border-top: 3px solid var(--good); }
+    .card.con { border-top: 3px solid var(--bad); }
+    .card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+    .card li { color: var(--muted); font-size: 0.95rem; padding-left: 1.1rem; position: relative; }
+    .card li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 6px; height: 1px; background: var(--gold); }
+    .card.pro li::before { background: #6cb892; }
+    .card.con li::before { background: #d08080; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: 0.75rem 0.6rem; text-align: left; vertical-align: top; }
+    th { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    td.old { color: #c9a8a8; }
+    td.new { color: #c5e0d0; }
+    .stats { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+    @media (min-width: 700px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+    .stat { background: var(--panel); border: 1px solid var(--line); padding: 1.25rem; }
+    .stat strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 2.4rem; color: var(--gold-bright); line-height: 1; margin-bottom: 0.35rem; }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+    .checklist { display: grid; gap: 0.65rem; margin-top: 1.25rem; max-width: 40rem; }
+    .checklist div { display: flex; gap: 0.75rem; align-items: flex-start; color: var(--muted); }
+    .checklist b { color: var(--gold); flex-shrink: 0; }
+    .cta-box {
+      margin-top: 1.75rem; padding: 1.5rem; border: 1px solid rgba(201,164,92,0.4);
+      background: linear-gradient(145deg, rgba(201,164,92,0.08), transparent 55%), var(--panel);
+      max-width: 40rem;
+    }
+    .cta-box h3 { font-size: 1.8rem; color: var(--gold-bright); }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.85rem 1.25rem; background: rgba(11,10,9,0.92); border-top: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .nav button {
+      background: transparent; border: 1px solid rgba(201,164,92,0.45); color: var(--gold-bright);
+      padding: 0.55rem 1rem; cursor: pointer; font: inherit; font-weight: 600;
+    }
+    .nav button:hover { background: rgba(201,164,92,0.1); }
+    .nav button:disabled { opacity: 0.35; cursor: default; }
+    .progress { color: var(--muted); font-size: 0.85rem; }
+    .dots { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: center; }
+    .dots button {
+      width: 8px; height: 8px; border-radius: 50%; padding: 0; border: 0;
+      background: rgba(243,236,227,0.25); cursor: pointer;
+    }
+    .dots button.on { background: var(--gold); }
+    .brand-line { font-family: "Cormorant Garamond", serif; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--gold-bright); font-style: italic; margin: 0.5rem 0 1.25rem; }
+    .two-col-text { display: grid; gap: 1.5rem; margin-top: 1rem; }
+    @media (min-width: 900px) { .two-col-text { grid-template-columns: 1.1fr 0.9fr; } }
+    .quote {
+      border-left: 2px solid var(--gold); padding-left: 1rem; color: var(--ink);
+      font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-style: italic; line-height: 1.35;
+    }
+    .slide { padding-bottom: 5.5rem; }
+    .mini { font-size: 0.8rem; color: #8a7038; margin-top: 1rem; }
+    a.demo {
+      display: inline-block; margin-top: 1rem; color: var(--bg); background: linear-gradient(135deg, #e4c78a, #c9a45c);
+      padding: 0.75rem 1.2rem; text-decoration: none; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- 1 -->
+    <section class="slide active" data-slide="0">
+      <p class="eyebrow">Verkaufspräsentation · Vertraulich</p>
+      <h1>Dolce Vita Homepage</h1>
+      <p class="brand-line">Vom Status quo zum Umsatz-System</p>
+      <p class="lead">Präsentation für den Eigentümer: Warum die aktuelle Website Gäste verliert – und wie die neue Test-Homepage den Club professionell verkauft.</p>
+      <div class="stats">
+        <div class="stat"><strong>10–04</strong><span>Ihr größter USP – heute kaum sichtbar</span></div>
+        <div class="stat"><strong>18+</strong><span>Branche braucht Vertrauen & Klarheit</span></div>
+        <div class="stat"><strong>1 Ziel</strong><span>Mehr Anrufe, Buchungen, Events</span></div>
+      </div>
+      <p class="mini">Vergleich: dolcevita-nightclub.eu ↔ neue Demo-Homepage · Siegendorf</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" data-slide="1">
+      <p class="eyebrow">Agenda</p>
+      <h2>Wie wir heute entscheiden</h2>
+      <div class="checklist">
+        <div><b>01</b> Die Original-Homepage ehrlich bewerten (Pro & Contra)</div>
+        <div><b>02</b> Direkter Vergleich Alt vs. Neu – Punkt für Punkt</div>
+        <div><b>03</b> Was der Markt (Wien / Wels) besser macht – und wie wir das schlagen</div>
+        <div><b>04</b> Was die neue Seite konkret verkauft (Ladies, Preise, Pakete, Escort)</div>
+        <div><b>05</b> Geschäftlicher Nutzen & nächster Schritt zum Go-Live</div>
+      </div>
+      <p class="lead" style="margin-top:1.5rem">Ziel dieser Präsentation: <span class="gold">eine klare Ja-Entscheidung</span> für die neue Homepage – nicht „irgendwann“, sondern als Verkaufswerkzeug ab Tag 1.</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" data-slide="2">
+      <p class="eyebrow">Ausgangslage</p>
+      <h2>Die Website ist Ihr 24/7-Verkäufer</h2>
+      <div class="two-col-text">
+        <div>
+          <p class="lead">Bevor ein Gast anruft, googelt er. Er vergleicht. Er entscheidet in Sekunden: <em class="gold">„Wirkt das seriös – oder riskant?“</em></p>
+          <p>In Ihrer Branche (Nightclub, private Zimmer, Escort, Events) entscheidet die Homepage über Vertrauen, Preiswahrnehmung und ob der Finger zur Nummer geht – oder zur Konkurrenz in Wien/Wels.</p>
+        </div>
+        <div class="quote">„Wer online unklar wirkt, wirkt offline teuer und unsicher – auch wenn die Preise fair sind.“</div>
+      </div>
+    </section>
+
+    <!-- 4 PRO ORIGINAL -->
+    <section class="slide" data-slide="3">
+      <p class="eyebrow">Original · dolcevita-nightclub.eu</p>
+      <h2>Was die aktuelle Seite <span class="gold">richtig</span> macht</h2>
+      <p class="lead">Wir starten ehrlich. Eine Verkaufspräsentation, die nur kritisiert, wirkt unglaubwürdig. Das Original hat Substanz:</p>
+      <div class="grid-2">
+        <div class="card pro">
+          <h3>Pro – Stärken</h3>
+          <ul>
+            <li><strong>18+-Hinweis</strong> – rechtlich und branchenüblich vorhanden</li>
+            <li><strong>Kernbotschaft da</strong> – Day- & Nightclub, Öffnung 10–04 Uhr</li>
+            <li><strong>Leistungen angedeutet</strong> – Gogo, Striptease, Hausbesuch, Firmen/Polter</li>
+            <li><strong>Ladies-Hinweis</strong> – „5–8 Damen täglich“ schafft Erwartung</li>
+            <li><strong>Kontakt & Adresse</strong> – Telefonnummern und Standort Siegendorf</li>
+            <li><strong>Preisseite existiert</strong> – Tagespreise 30/60/75 Min. + Striptease</li>
+            <li><strong>Domain & Marke</strong> – Dolce Vita ist etabliert und suchbar</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Fazit Pro</h3>
+          <p>Das Fundament stimmt: Sie haben Angebot, Öffnungszeiten und Erreichbarkeit. <span class="gold">Die Rohstoffe für einen starken Auftritt sind schon da</span> – sie werden nur nicht verkauft.</p>
+          <p>Genau deshalb lohnt sich kein kompletter Neustart der Marke, sondern ein <strong style="color:var(--ink)">professionelles Upgrade</strong> auf derselben Identität.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 CONTRA ORIGINAL -->
+    <section class="slide" data-slide="4">
+      <p class="eyebrow">Original · ehrliche Kritik</p>
+      <h2>Was die aktuelle Seite <span class="gold">kostet</span> – an Gästen</h2>
+      <div class="grid-2">
+        <div class="card con">
+          <h3>Contra – Schwächen</h3>
+          <ul>
+            <li><strong>Tippfehler & Sprachbild</strong> („Hübse Damen“) – wirkt unprofessionell und günstig</li>
+            <li><strong>Kaum visuelle Verkaufskraft</strong> – keine starke Ladies-Galerie, kein Club-Gefühl</li>
+            <li><strong>Keine klaren CTAs</strong> – „Anrufen“, „Reservieren“, „WhatsApp“ fehlen als System</li>
+            <li><strong>Preise versteckt / dünn</strong> – Konkurrenz zeigt Transparenz offen (Wels, Wien-Pakete)</li>
+            <li><strong>Keine Event-Pakete</strong> – Polter/Firmen nur als Stichwort, nicht als buchbares Angebot</li>
+            <li><strong>Kein Escort-/Outcall-Verkauf</strong> – Hausbesuch erwähnt, aber nicht als Produkt geführt</li>
+            <li><strong>Kein Wochenprogramm</strong> – kein Grund, öfter wiederzukommen</li>
+            <li><strong>Kein USP-Framing</strong> – „ab 10 Uhr“ geht unter, statt als Killer-Argument gegen Wien</li>
+            <li><strong>Mobile Erlebnis schwach</strong> – heutige Gäste entscheiden am Handy</li>
+            <li><strong>Vertrauenslücke</strong> – in der Branche = Absprung zur nächsten Adresse</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Geschäftsrisiko</h3>
+          <p>Jeder unentschlossene Besucher, der nicht anruft, ist ein verlorener Abend – oft 60–200 €+ Deckungsbeitrag.</p>
+          <p class="quote" style="margin-top:1rem">Die Website verkauft heute nicht. Sie informiert minimal – und lässt den Rest dem Zufall.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 MARKT -->
+    <section class="slide" data-slide="5">
+      <p class="eyebrow">Marktvergleich</p>
+      <h2>Was starke Mitbewerber vormachen</h2>
+      <table>
+        <thead>
+          <tr><th>Anbieter</th><th>Was sie verkaufen</th><th>Lektion für Dolce Vita</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Beverly Hills / Baroq / Exzess (Wien)</strong></td>
+            <td>Marke, VIP, Event-Pakete, Themes, klare CTAs</td>
+            <td>Pakete & Atmosphäre verkaufen – aber erst abends, City-Preise</td>
+          </tr>
+          <tr>
+            <td><strong>Dolce Vita Wels</strong></td>
+            <td>Transparente Preise, Suites, Newsletter, klare Angebote</td>
+            <td>Preisoffenheit = Vertrauen = Buchung</td>
+          </tr>
+          <tr>
+            <td><strong>Ihr Vorteil heute</strong></td>
+            <td>Tag & Nacht ab 10 Uhr · fair · diskret · nahe Wien/Sopron</td>
+            <td>Muss online genauso laut sein wie in der Realität</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="lead" style="margin-top:1.5rem">Die neue Demo-Homepage nimmt die <span class="gold">Verkaufslogik der Besten</span> – und positioniert Siegendorf als die clevere Alternative ohne City-Aufpreis.</p>
+    </section>
+
+    <!-- 7 VERGLEICHSTABELLE -->
+    <section class="slide" data-slide="6">
+      <p class="eyebrow">Direktvergleich</p>
+      <h2>Original vs. neue Homepage</h2>
+      <table>
+        <thead>
+          <tr><th>Kriterium</th><th>Original</th><th>Neue Demo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Erster Eindruck / Marke</td><td class="old">Schwach, textlastig</td><td class="new">Hero mit Marke, Atmosphäre, klarer Claim</td></tr>
+          <tr><td>Ladies / Profile</td><td class="old">Nur Textzeile „5–8 Damen“</td><td class="new">8 Profile, Galerie, Lightbox, freizügige Fotos</td></tr>
+          <tr><td>Leistungen</td><td class="old">Stichworte</td><td class="new">Club, Zimmer, Strip, Escort, VIP, Events</td></tr>
+          <tr><td>Preistransparenz</td><td class="old">Separate dünne Seite</td><td class="new">Tag/Nacht-Preise + Lady-Preise im Profil</td></tr>
+          <tr><td>Event-Verkauf</td><td class="old">Nur erwähnt</td><td class="new">Pakete mit Preisen (Polter, Business, Hausbesuch)</td></tr>
+          <tr><td>Call-to-Action</td><td class="old">Kaum geführt</td><td class="new">Anruf, WhatsApp, Reservierung, Lady-Anfrage</td></tr>
+          <tr><td>Wiederkehr-Anreiz</td><td class="old">Fehlt</td><td class="new">Wochenprogramm (Themes)</td></tr>
+          <tr><td>USP „ab 10 Uhr“</td><td class="old">Versteckt</td><td class="new">Hero + Day/Night-Split als Hauptargument</td></tr>
+          <tr><td>Vertrauen / Professionalität</td><td class="old">Tippfehler, dünn</td><td class="new">Premium-Look, 18+-Gate, klare Struktur</td></tr>
+          <tr><td>Verkaufsziel</td><td class="old">Informieren</td><td class="new">Konvertieren (Anruf & Buchung)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 8 WAS NEU -->
+    <section class="slide" data-slide="7">
+      <p class="eyebrow">Die Lösung</p>
+      <h2>Was die neue Homepage verkauft</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Für den Spontangast</h3>
+          <ul>
+            <li>Sofort: geöffnet ab 10 Uhr, Telefon, Route</li>
+            <li>Ladies sichtbar – wer ist da, was bietet sie</li>
+            <li>Klare Zimmerpreise → Hemmschwelle weg</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Für Geldumsatz</h3>
+          <ul>
+            <li>Polter- & Firmenpakete (höherer Warenkorb)</li>
+            <li>Escort / Hausbesuch als eigenes Produkt</li>
+            <li>VIP / Whirlpool als Upsell</li>
+            <li>Wochenprogramm → Stammgäste</li>
+          </ul>
+        </div>
+      </div>
+      <p class="lead" style="margin-top:1.5rem">Das ist kein „schönes Design“. Das ist ein <span class="gold">Verkaufstrichter</span>: Aufmerksamkeit → Vertrauen → Auswahl Lady/Paket → Anruf.</p>
+      <a class="demo" href="index.html">Demo-Homepage öffnen →</a>
+    </section>
+
+    <!-- 9 ROI -->
+    <section class="slide" data-slide="8">
+      <p class="eyebrow">Geschäftlicher Nutzen</p>
+      <h2>Warum sich das für den Besitzer rechnet</h2>
+      <div class="stats">
+        <div class="stat"><strong>+Anruf</strong><span>Mehr qualifizierte Kontaktaufnahmen durch CTAs & Vertrauen</span></div>
+        <div class="stat"><strong>+Warenkorb</strong><span>Pakete & Upsells statt nur Einzelzimmer</span></div>
+        <div class="stat"><strong>+Image</strong><span>Wirkt auf Augenhöhe mit Wien – zu Burgenland-Konditionen</span></div>
+      </div>
+      <div class="checklist" style="margin-top:1.75rem">
+        <div><b>✓</b> Weniger Abspringer wegen „unseriös / unklar“</div>
+        <div><b>✓</b> Events planbar verkaufen statt nur mündlich erklären</div>
+        <div><b>✓</b> Escort & Hausbesuch digital mitverkaufen</div>
+        <div><b>✓</b> Mobile Gäste abholen (Handy = Hauptkanal)</div>
+        <div><b>✓</b> Marke schützen: professionell = höhere Preisakzeptanz</div>
+      </div>
+      <p class="mini">Schon wenige zusätzliche Buchungen pro Woche amortisieren ein Homepage-Upgrade typischerweise schnell – in diesem Geschäftsmodell oft innerhalb weniger umsatzstarker Abende.</p>
+    </section>
+
+    <!-- 10 EINWÄNDE -->
+    <section class="slide" data-slide="9">
+      <p class="eyebrow">Einwandbehandlung</p>
+      <h2>Was der Besitzer denken könnte – und die Antwort</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>„Die alte Seite reicht“</h3>
+          <p>Sie reicht zum Finden – nicht zum Verkaufen. Konkurrenz mit Paketen und klaren Preisen holt die Unentschlossenen.</p>
+        </div>
+        <div class="card">
+          <h3>„Fotos von echten Ladies sind heikel“</h3>
+          <p>Richtig – deshalb Demo mit Stock. Live: nur freigegebene Fotos, optional Gesicht teilweise, Tagesliste steuerbar.</p>
+        </div>
+        <div class="card">
+          <h3>„Zu freizügig / zu brav“</h3>
+          <p>Die Demo zeigt die Bandbreite: Lingerie auf der Übersicht, freizügiger in der Lightbox. Intensität justieren wir nach Ihrem Hausstil.</p>
+        </div>
+        <div class="card">
+          <h3>„Was kostet / wie lange?“</h3>
+          <p>Konzept steht. Go-Live = echte Fotos, finale Preise, Domain/Hosting, WhatsApp-Anbindung. Schneller als ein kompletter Neubau von null.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 NEXT -->
+    <section class="slide" data-slide="10">
+      <p class="eyebrow">Nächste Schritte</p>
+      <h2>Vom Ja zur Live-Seite</h2>
+      <div class="checklist">
+        <div><b>1</b> Freigabe Konzept / Designrichtung (diese Demo)</div>
+        <div><b>2</b> Echte Ladies-Fotos & Tages-/Abendpreise finalisieren</div>
+        <div><b>3</b> Pakete (Polter, Escort, VIP) mit Ihrer Kalkulation fixieren</div>
+        <div><b>4</b> Impressum, Datenschutz, 18+ rechtssicher</div>
+        <div><b>5</b> Domain dolcevita-nightclub.eu umstellen + Handy-Test</div>
+        <div><b>6</b> Google Business / Maps & WhatsApp verknüpfen</div>
+      </div>
+      <div class="cta-box">
+        <h3>Empfohlene Entscheidung heute</h3>
+        <p style="color:var(--ink)">Wir nehmen die neue Homepage als Grundlage – und gehen gemeinsam in die Live-Umsetzung mit Ihren echten Inhalten.</p>
+        <p class="gold" style="margin:0">Ergebnis: Eine Website, die so professionell verkauft, wie Ihr Club in der Realität sein kann.</p>
+      </div>
+    </section>
+
+    <!-- 12 CLOSE -->
+    <section class="slide" data-slide="11">
+      <p class="eyebrow">Abschluss</p>
+      <h1>Die Frage ist nicht, ob Sie eine Website brauchen.</h1>
+      <p class="brand-line">Die Frage ist, ob sie für Sie arbeitet – oder gegen Sie.</p>
+      <div class="two-col-text">
+        <div>
+          <p class="lead">Original: Fundament vorhanden, Verkaufskraft fehlt.</p>
+          <p class="lead">Neu: Marke, Ladies, Preise, Pakete, Escort, CTAs – gebaut zum Abschließen.</p>
+          <a class="demo" href="index.html">Jetzt Demo zeigen →</a>
+        </div>
+        <div class="quote">„Herr Eigentümer: Jeden Tag ab 10 Uhr haben Sie einen Vorteil, den Wien nicht hat. Lassen Sie ihn endlich online für Sie arbeiten.“</div>
+      </div>
+      <p class="mini">Präsentation erstellt für den Verkauf der Dolce-Vita-Homepage · Testversion · nicht öffentlich indexieren</p>
+    </section>
+  </div>
+
+  <div class="nav">
+    <button type="button" id="prev" disabled>← Zurück</button>
+    <div class="dots" id="dots"></div>
+    <span class="progress" id="progress">1 / 12</span>
+    <button type="button" id="next">Weiter →</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const prev = document.getElementById("prev");
+      const next = document.getElementById("next");
+      const progress = document.getElementById("progress");
+      const dots = document.getElementById("dots");
+      let i = 0;
+
+      slides.forEach(function (_, idx) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Folie " + (idx + 1));
+        b.addEventListener("click", function () { go(idx); });
+        dots.appendChild(b);
+      });
+
+      function go(n) {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach(function (s, idx) { s.classList.toggle("active", idx === i); });
+        dots.querySelectorAll("button").forEach(function (d, idx) { d.classList.toggle("on", idx === i); });
+        progress.textContent = i + 1 + " / " + slides.length;
+        prev.disabled = i === 0;
+        next.disabled = i === slides.length - 1;
+        next.textContent = i === slides.length - 1 ? "Ende" : "Weiter →";
+      }
+
+      prev.addEventListener("click", function () { go(i - 1); });
+      next.addEventListener("click", function () { go(i + 1); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(i + 1); }
+        if (e.key === "ArrowLeft") go(i - 1);
+      });
+      go(0);
+    })();
+  </script>
+</body>
+</html>

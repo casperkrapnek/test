@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lady Profil · Dolce Vita</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="profile-page">
+  <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title">
+    <div class="age-card">
+      <p class="age-brand">Dolce Vita</p>
+      <h1 id="age-title">Nur für Erwachsene</h1>
+      <p>Diese Website richtet sich ausschließlich an Personen ab 18 Jahren.</p>
+      <div class="age-actions">
+        <button type="button" class="btn btn-gold" id="age-enter">Ich bin 18+</button>
+        <a class="btn btn-ghost" href="https://www.google.com">Verlassen</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="site" class="site is-locked" aria-hidden="true">
+    <aside class="demo-banner">
+      <strong>TEST-PROFIL</strong>
+      <span>Demo-Lady · Stockfotos · freizügige Galerie per Klick vergrößern</span>
+    </aside>
+
+    <header class="header" id="header">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">DV</span>
+        <span class="logo-text">
+          <strong>Dolce Vita</strong>
+          <small>Day- & Nightclub · Siegendorf</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="index.html#ladies">Alle Ladies</a>
+        <a href="index.html#services">Leistungen</a>
+        <a href="index.html#preise">Preise</a>
+      </nav>
+      <div class="header-cta">
+        <a class="header-phone" href="tel:+4369919066021">+43 699 1906 6021</a>
+        <a class="btn btn-gold btn-sm" href="index.html#kontakt">Reservieren</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menü" type="button"><span></span><span></span></button>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" hidden>
+      <a href="index.html#ladies">Alle Ladies</a>
+      <a href="index.html#services">Leistungen</a>
+      <a href="index.html#preise">Preise</a>
+      <a class="btn btn-gold" href="tel:+4369919066021">Anrufen</a>
+    </nav>
+
+    <main class="profile-main" id="profile-root">
+      <p class="profile-loading">Profil wird geladen …</p>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <span class="logo-mark">DV</span>
+        <div>
+          <strong>Dolce Vita</strong>
+          <p>Day- & Nightclub · Siegendorf</p>
+        </div>
+      </div>
+      <p>© <span id="year"></span> Dolce Vita · Nur für Personen ab 18 Jahren</p>
+      <p class="footer-demo">Demo-Profile · keine echten Mitarbeitenden · Unsplash-Stock</p>
+    </footer>
+  </div>
+
+  <script src="js/ladies-data.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
